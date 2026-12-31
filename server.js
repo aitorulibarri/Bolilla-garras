@@ -350,6 +350,8 @@ async function dbInit() {
                 { name: 'Beñat Gerenabarrena', dorsal: 24 },
                 { name: 'Álvaro Djaló', dorsal: 25 },
                 { name: 'Peio Canales', dorsal: 28 },
+                // Regresa de la cesión al Córdoba (28/12/2026), sin dorsal publicado todavía
+                { name: 'Eder García', dorsal: null },
                 { name: 'Christian Imga', dorsal: 33 },
                 { name: 'Jesús Vizcay', dorsal: 34 },
                 { name: 'Aritz Conde', dorsal: 35 },

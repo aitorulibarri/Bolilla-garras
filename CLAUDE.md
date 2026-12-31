@@ -119,7 +119,7 @@ La conexión solo se activa si `DATABASE_URL` está presente (`IS_POSTGRES` flag
 
 **Leaderboard query**: arranca desde `users` con LEFT JOIN a `predictions` para que todos los usuarios registrados aparezcan aunque tengan 0 puntos.
 
-**Seed automático**: en `dbInit()`, si `garras_players` está vacía se insertan el roster masculino (`MASCULINO_ROSTER`, 33 jugadores con dorsal, temporada 2026-27) y el femenino (`FEMENINO_ROSTER`, 26 jugadoras, misma temporada). Usar `pool.query` directamente dentro de `dbInit()` — NO usar `query()`/`queryOne()` (deadlock).
+**Seed automático**: en `dbInit()`, si `garras_players` está vacía se insertan el roster masculino (`MASCULINO_ROSTER`, 34 jugadores con dorsal, temporada 2026-27) y el femenino (`FEMENINO_ROSTER`, 26 jugadoras, misma temporada). Usar `pool.query` directamente dentro de `dbInit()` — NO usar `query()`/`queryOne()` (deadlock).
 
 **Dorsales masculino verificados en fuente oficial**: "Dorsales del Athletic Club para la temporada 2026/27" (athletic-club.eus, 17/08/2026) — incluye tanto el primer equipo como los jugadores del Bilbao Athletic inscritos en LaLiga con ficha del primer equipo (Mikel Santos, Elijah Gift, Asier Hierro, Iker Monreal, Johaneko Louis-Jean, Selton Sánchez). Ante cualquier duda de dorsal, esa nota es la fuente de verdad — no la página de plantilla genérica (`/equipos/athletic-club/.../plantilla/`), que no lista a los jugadores duales.
 
@@ -218,7 +218,7 @@ Los jugadores/as votables en el MVP (`garras_players`) pueden tener foto. `PLAYE
 
 **Recorte "pecho para arriba"**: las fotos oficiales del club son de cuerpo entero (torso, manos en la cintura), con un lienzo de **altura idéntica (900px) en las ~60 fotos** — solo cambia el ancho (600-676px) según la complexión del jugador/a. Para mostrar solo cabeza+hombros+pecho sin recortar los ficheros, `renderPlayerAvatar` envuelve la `<img>` en `.garras-avatar-frame` (tamaño fijo, `overflow:hidden`) y aplica `transform: scale(2.0); transform-origin: 50% 0%` sobre la imagen (que ya usa `object-fit:cover; object-position:top center`). Al ser la altura de lienzo uniforme, un único factor de zoom funciona para toda la plantilla — si se cambia, verificarlo visualmente contra 3-4 fotos distintas (hay variación de encuadre horizontal, no vertical).
 
-**Jugadores del seed sin foto / fotos sin jugador conocido**: el roster masculino (33) y el femenino (`FEMENINO_ROSTER`, 26, temporada 2026-27) tienen foto completa — todas las claves están en `PLAYER_PHOTO_MAP`. Si se añade una jugadora nueva sin foto, cae al avatar de iniciales.
+**Jugadores del seed sin foto / fotos sin jugador conocido**: el roster masculino (34) y el femenino (`FEMENINO_ROSTER`, 26, temporada 2026-27) tienen foto completa — todas las claves están en `PLAYER_PHOTO_MAP`. Si se añade una jugadora nueva sin foto, cae al avatar de iniciales.
 
 **Verificación tras editar `PLAYER_PHOTO_MAP`**: comprobar que el nº de claves masculino del mapa coincide con el nº de entradas de `MASCULINO_ROSTER` (server.js) — un reordenado a mano del bloque hizo desaparecer la entrada de `Alex Padilla` sin que saltara ningún error (JS sigue funcionando en silencio, el jugador solo cae al avatar de iniciales). Chequeo rápido:
 ```bash

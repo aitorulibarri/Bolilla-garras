@@ -923,7 +923,7 @@ function _getShieldUrlRaw(teamName) {
 
 // ==================== FOTOS DE JUGADORES (Garras Saria) ====================
 // Mapeo directo: nombre EXACTO como está en garras_players.name -> foto en public/players/
-// Roster masculino (MASCULINO_ROSTER en server.js, 33 jugadores): todos tienen foto.
+// Roster masculino (MASCULINO_ROSTER en server.js, 34 jugadores): todos tienen foto.
 // Si se añade un jugador nuevo al roster, comprobar que el nº de claves masculino de
 // este mapa cuadra con el nº de jugadores de MASCULINO_ROSTER (se perdió una entrada
 // -Alex Padilla- al reordenar este bloque a mano y pasó desapercibido varios commits).
@@ -969,6 +969,7 @@ const PLAYER_PHOTO_MAP = {
   'Christian Imga':           'players/masculino/christian-imga-mitogo.webp',
   'Jesús Vizcay':             'players/masculino/jesus-vizcay-hurtado.webp',
   'Aritz Conde':              'players/masculino/aritz-conde-albiol.webp',
+  'Eder García':              'players/masculino/eder-garcia-altuna.webp',
 
   // ── Femenino ──
   'Adriana Nanclares Romero':     'players/femenino/1-adriana-nanclares-romero.webp',
@@ -1014,6 +1015,7 @@ const PLAYER_PHOTO_CROP_OFFSET = {
   'Iñaki Williams': 0.03,
   'Nico Williams': 0.06,
   'Aritz Conde': -0.03,
+  'Eder García': -0.03,
   'Nerea Benito Zaldibar': -0.04,
 };
 
